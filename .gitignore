@@ -1,0 +1,39 @@
+# ================================
+# Backend - Spring Boot / Maven
+# ================================
+backend/target/
+backend/data/
+backend/*.log
+backend/!.gitattributes
+
+# Maven
+backend/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ================================
+# Frontend - Angular / Node
+# ================================
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.cache/
+
+# ================================
+# IDE & OS
+# ================================
+.vscode/settings.json
+*.class
+*.jar
+*.war
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ================================
+# Environment / Secrets
+# ================================
+.env
+.env.local
+.env.*.local
