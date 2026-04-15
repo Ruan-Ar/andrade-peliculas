@@ -1,6 +1,7 @@
 package com.andrade.peliculas.controller;
 
 import com.andrade.peliculas.dto.CreateAgendamentoRequest;
+import com.andrade.peliculas.dto.UpdateAgendamentoRequest;
 import com.andrade.peliculas.model.Agendamento;
 import com.andrade.peliculas.service.AgendamentoService;
 import org.springframework.http.ResponseEntity;
@@ -26,6 +27,11 @@ public class AgendamentoController {
     @PostMapping
     public Agendamento criar(@RequestBody CreateAgendamentoRequest request) {
         return service.criar(request);
+    }
+
+    @PutMapping("/{id}")
+    public Agendamento atualizar(@PathVariable Long id, @RequestBody UpdateAgendamentoRequest request) {
+        return service.atualizar(id, request);
     }
 
     @PutMapping("/{id}/concluir")

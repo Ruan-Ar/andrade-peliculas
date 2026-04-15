@@ -38,6 +38,17 @@ export interface CreateAgendamentoRequest {
   obs: string;
 }
 
+export interface UpdateAgendamentoRequest {
+  nome: string;
+  telefone: string;
+  data: string;
+  hora: string;
+  servicosIds: number[];
+  pecasIds: number[];
+  valor: number;
+  obs: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AgendamentoService {
   private url = '/api/agendamentos';
@@ -50,6 +61,10 @@ export class AgendamentoService {
 
   criar(req: CreateAgendamentoRequest): Observable<Agendamento> {
     return this.http.post<Agendamento>(this.url, req);
+  }
+
+  atualizar(id: number, req: UpdateAgendamentoRequest): Observable<Agendamento> {
+    return this.http.put<Agendamento>(`${this.url}/${id}`, req);
   }
 
   concluir(id: number): Observable<Agendamento> {

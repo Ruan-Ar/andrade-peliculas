@@ -1,6 +1,7 @@
 package com.andrade.peliculas.service;
 
 import com.andrade.peliculas.dto.CreateAgendamentoRequest;
+import com.andrade.peliculas.dto.UpdateAgendamentoRequest;
 import com.andrade.peliculas.dto.DashboardDTO;
 import com.andrade.peliculas.model.Agendamento;
 import com.andrade.peliculas.model.ItemEstoque;
@@ -86,6 +87,39 @@ public class AgendamentoService {
                     estoqueService.ajustarQuantidade(pecaId, -1, "Agendamento - " + ag.getNome());
                 }
             }
+        }
+
+        return agendamentoRepo.save(ag);
+    }
+
+    @Transactional
+    public Agendamento atualizar(Long id, UpdateAgendamentoRequest req) {
+        Agendamento ag = agendamentoRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Agendamento não encontrado"));
+
+        ag.setNome(req.nome());
+        ag.setTelefone(req.telefone());
+        ag.setData(req.data());
+        ag.setHora(req.hora());
+        ag.setValor(req.valor() != null ? req.valor() : 0.0);
+        ag.setObs(req.obs());
+
+        // Atualiza serviços
+        List<Long> sIds = req.servicosIds() != null ? req.servicosIds() : new ArrayList<>();
+        ag.setServicosIds(sIds);
+        ag.setServicosNomes(new ArrayList<>());
+        if (!sIds.isEmpty()) {
+            var servicos = catalogoRepo.findAllById(sIds);
+            ag.setServicosNomes(servicos.stream().map(s -> s.getNome()).toList());
+        }
+
+        // Atualiza peças
+        List<Long> pIds = req.pecasIds() != null ? req.pecasIds() : new ArrayList<>();
+        ag.setPecasIds(pIds);
+        ag.setPecasNomes(new ArrayList<>());
+        if (!pIds.isEmpty()) {
+            var pecas = estoqueRepo.findAllById(pIds);
+            ag.setPecasNomes(pecas.stream().map(p -> p.getNome()).toList());
         }
 
         return agendamentoRepo.save(ag);

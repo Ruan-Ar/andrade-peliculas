@@ -8,6 +8,7 @@ export const routes: Routes = [
   { path: 'catalogo', loadComponent: () => import('./pages/catalogo/catalogo.component').then(m => m.CatalogoComponent), canActivate: [authGuard] },
   { path: 'estoque', loadComponent: () => import('./pages/estoque/estoque.component').then(m => m.EstoqueComponent), canActivate: [authGuard] },
   { path: 'estoque/historico', loadComponent: () => import('./pages/historico-estoque/historico-estoque.component').then(m => m.HistoricoEstoqueComponent), canActivate: [authGuard] },
+  { path: 'agenda/historico', loadComponent: () => import('./pages/historico-agenda/historico-agenda.component').then(m => m.HistoricoAgendaComponent), canActivate: [authGuard] },
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   { path: '**', redirectTo: '/dashboard' }
 ];
